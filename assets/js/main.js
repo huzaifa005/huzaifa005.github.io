@@ -1031,15 +1031,15 @@
 
     smoothScroll: function (e) {
       $(document).on('click', '.onepage a[href^="#"]', function (event) {
-        event.preventDefault();
-
         const target = $.attr(this, 'href');
 
         // prevent error if href is just "#"
         if (target.length > 1 && $(target).length) {
-          $('html, body').animate({
-            scrollTop: $(target).offset().top
-          }, 300);
+          event.preventDefault();
+          document.querySelector(target).scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
         }
       });
     },
