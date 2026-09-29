@@ -7,6 +7,11 @@
     <meta name="description" content="Your Ultimate Solution for Creative Agency">
     <link rel="shortcut icon" type="image/x-icon" href="assets/images/fav.svg">
     <title>Agenio Agency HTML Template</title>
+    <meta name="robots" content="noindex, nofollow">
+    <!-- Google Fonts (preconnect + async-friendly preload) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Urbanist:ital,wght@0,100..900;1,100..900&display=swap">
     <!-- swiper css -->
     <link rel="preload" href="assets/css/plugins/swiper.min.css" as="style">
     <!-- metismenu css -->
@@ -18,7 +23,7 @@
     <!-- odometer css -->
     <link rel="preload" href="assets/css/plugins/odometer.css" as="style">
     <!-- fontawesome css -->
-    <link rel="preload" href="assets/css/plugins/fontawesome.min.css" as="style">
+    <link rel="preload" href="assets/css/plugins/fontawesome.subset.css" as="style">
     <!-- Custom css -->
     <link rel="preload" href="assets/css/style.css" as="style">
 
@@ -33,7 +38,7 @@
     <!-- odometer css -->
     <link rel="stylesheet" href="assets/css/plugins/odometer.css">
     <!-- fontawesome css -->
-    <link rel="stylesheet" href="assets/css/plugins/fontawesome.min.css">
+    <link rel="stylesheet" href="assets/css/plugins/fontawesome.subset.css">
     <!-- Custom css -->
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -84,7 +89,7 @@
             <div class="header-style-one-wrapper">
                 <div class="left-area square-dot">
                     <div class="logo-area">
-                        <a href="index.html" class="logo">
+                        <a href="/" class="logo">
                             <img src="assets/images/logo/01.svg" alt="logo">
                         </a>
                     </div>
@@ -96,17 +101,17 @@
                 <nav class="main-nav-area">
                     <ul class="list-unstyled wpr-desktop-menu">
                         <li class="menu-item">
-                            <a class="main-element wpr-dropdown-main-element" href="index.html">HOME</a>
+                            <a class="main-element wpr-dropdown-main-element" href="/">HOME</a>
                         </li>
-                        <li class="menu-item"><a class="main-element" href="index.html#about">ABOUT US</a></li>
+                        <li class="menu-item"><a class="main-element" href="/#about">ABOUT US</a></li>
                         <li class="menu-item has-dropdown">
-                            <a class="main-element wpr-dropdown-main-element" href="index.html#services">SERVICES</a>
+                            <a class="main-element wpr-dropdown-main-element" href="/#services">SERVICES</a>
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a href="index.html#services" class="item-link link1">SERVICE</a>
+                                    <a href="/#services" class="item-link link1">SERVICE</a>
                                 </li>
                                 <li class="sub-menu-item">
-                                    <a href="index.html#services" class="item-link link1">SERVICES SINGLE</a>
+                                    <a href="/#services" class="item-link link1">SERVICES SINGLE</a>
                                 </li>
                             </ul>
                         </li>
@@ -114,10 +119,10 @@
                             <a class="main-element wpr-dropdown-main-element" href="#">WORKS</a>
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a href="index.html#work" class="item-link link1">WORKS</a>
+                                    <a href="/#work" class="item-link link1">WORKS</a>
                                 </li>
                                 <li class="sub-menu-item">
-                                    <a href="index.html#work" class="item-link link1">WORK SINGLE</a>
+                                    <a href="/#work" class="item-link link1">WORK SINGLE</a>
                                 </li>
                             </ul>
                         </li>
@@ -125,20 +130,20 @@
                             <a class="main-element wpr-dropdown-main-element" href="#">BLOG</a>
                             <ul class="sub-menu">
                                 <li class="sub-menu-item">
-                                    <a href="blog-standard.html" class="item-link link1">BLOG STANDARD</a>
+                                    <a href="/blog-standard" class="item-link link1">BLOG STANDARD</a>
                                 </li>
                                 <li class="sub-menu-item">
-                                    <a href="blog-two-columns.html" class="item-link link1">BLOG GRID 2</a>
+                                    <a href="/blog-two-columns" class="item-link link1">BLOG GRID 2</a>
                                 </li>
                                 <li class="sub-menu-item">
-                                    <a href="blog-three-columns.html" class="item-link link1">BLOG GRID 3</a>
+                                    <a href="/blog-three-columns" class="item-link link1">BLOG GRID 3</a>
                                 </li>
                                 <li class="sub-menu-item">
-                                    <a href="blog-single.html" class="item-link link1">BLOG SINGLE</a>
+                                    <a href="/blog-single" class="item-link link1">BLOG SINGLE</a>
                                 </li>
                             </ul>
                         </li>
-                        <li class="menu-item"><a class="main-element wpr-dropdown-main-element" href="contact.html">CONTACT</a></li>
+                        <li class="menu-item"><a class="main-element wpr-dropdown-main-element" href="/contact">CONTACT</a></li>
                     </ul>
                 </nav>
                 <div class="button-area-start square-dot">
@@ -163,12 +168,12 @@
 
                                     <!-- HOME -->
                                     <li class="menu-item">
-                                        <a class="main-element" href="index.html">HOME</a>
+                                        <a class="main-element" href="/">HOME</a>
                                     </li>
 
                                     <!-- ABOUT -->
                                     <li class="menu-item">
-                                        <a class="main-element" href="index.html#about">ABOUT US</a>
+                                        <a class="main-element" href="/#about">ABOUT US</a>
                                     </li>
 
                                     <!-- SERVICES -->
@@ -179,8 +184,8 @@
 
                                         <ul id="serviceMenu" class="collapse list-unstyled ps-3" data-bs-parent="#mobile-menu">
 
-                                            <li><a href="index.html#services" class="sub-menu">Services</a></li>
-                                            <li><a href="index.html#services" class="sub-menu">Service Details</a></li>
+                                            <li><a href="/#services" class="sub-menu">Services</a></li>
+                                            <li><a href="/#services" class="sub-menu">Service Details</a></li>
                                         </ul>
                                     </li>
 
@@ -192,8 +197,8 @@
 
                                         <ul id="workMenu" class="collapse list-unstyled ps-3" data-bs-parent="#mobile-menu">
 
-                                            <li><a href="index.html#work" class="sub-menu">WORKS</a></li>
-                                            <li><a href="index.html#work" class="sub-menu">WORK SINGLE</a></li>
+                                            <li><a href="/#work" class="sub-menu">WORKS</a></li>
+                                            <li><a href="/#work" class="sub-menu">WORK SINGLE</a></li>
                                         </ul>
                                     </li>
 
@@ -204,16 +209,16 @@
                                         </button>
 
                                         <ul id="blogMenu" class="collapse list-unstyled ps-3" data-bs-parent="#mobile-menu">
-                                            <li><a href="blog-standard.html" class="sub-menu">BLOG STANDARD</a></li>
-                                            <li><a href="blog-two-columns.html" class="sub-menu">BLOG GRID 2</a></li>
-                                            <li><a href="blog-three-columns.html" class="sub-menu">BLOG GRID 3</a></li>
-                                            <li><a href="blog-single.html" class="sub-menu">BLOG SINGLE</a></li>
+                                            <li><a href="/blog-standard" class="sub-menu">BLOG STANDARD</a></li>
+                                            <li><a href="/blog-two-columns" class="sub-menu">BLOG GRID 2</a></li>
+                                            <li><a href="/blog-three-columns" class="sub-menu">BLOG GRID 3</a></li>
+                                            <li><a href="/blog-single" class="sub-menu">BLOG SINGLE</a></li>
                                         </ul>
                                     </li>
 
                                     <!-- CONTACT -->
                                     <li class="menu-item">
-                                        <a class="main-element" href="contact.html">CONTACT</a>
+                                        <a class="main-element" href="/contact">CONTACT</a>
                                     </li>
 
                                 </ul>
@@ -221,7 +226,7 @@
                         </div>
                         <!-- mobile menu area end -->
                         <div class="button-area">
-                            <a href="contact.html" class="wpr-btn btn-primary">
+                            <a href="/contact" class="wpr-btn btn-primary">
                                 Contact
                             </a>
                         </div>
@@ -242,11 +247,11 @@
                 <p class="desc">Insights, ideas, and stories shaped by experience. <br> Clear content with purpose and
                     impact.</p>
                 <div class="bg-shape">
-                    <img src="assets/images/banner/shape/bg-shape.svg" alt="">
+                    <img src="assets/images/banner/shape/bg-shape.svg" alt="" loading="lazy" decoding="async">
                 </div>
                 <div class="banner-shape-area">
-                    <img src="assets/images/banner/shape/shape-01.svg" width="200" alt="" class="one wow fadeInLeft" data-wow-delay=".5s">
-                    <img src="assets/images/banner/shape/shape-02.svg" width="200" alt="" class="two wow fadeInLeft" data-wow-delay=".5s">
+                    <img src="assets/images/banner/shape/shape-01.svg" width="200" alt="" class="one wow fadeInLeft" data-wow-delay=".5s" loading="lazy" decoding="async">
+                    <img src="assets/images/banner/shape/shape-02.svg" width="200" alt="" class="two wow fadeInLeft" data-wow-delay=".5s" loading="lazy" decoding="async">
                 </div>
             </div>
         </div>
@@ -258,7 +263,7 @@
             <div class="section-inner border-1">
                 <div class="tf-grid-layout md-col-2 xl-col-3">
                     <div class="article-blog hover-img effectFade fadeUp no-div">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-1.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -267,19 +272,19 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
                         </div>
                     </div>
                     <div class="article-blog hover-img effectFade fadeUp no-div" data-delay="0.1">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-2.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -288,19 +293,19 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
                         </div>
                     </div>
                     <div class="article-blog hover-img effectFade fadeUp no-div" data-delay="0.2">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-3.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -309,19 +314,19 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
                         </div>
                     </div>
                     <div class="article-blog hover-img effectFade fadeUp no-div">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-1.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -330,19 +335,19 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
                         </div>
                     </div>
                     <div class="article-blog hover-img effectFade fadeUp no-div" data-delay="0.1">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-2.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -351,19 +356,19 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
                         </div>
                     </div>
                     <div class="article-blog hover-img effectFade fadeUp no-div" data-delay="0.2">
-                        <a href="blog-single.html" class="blog-image img-style">
+                        <a href="/blog-single" class="blog-image img-style">
                             <img loading="lazy" width="426" height="307" src="assets/images/blog/blog-3.jpg" alt="Image">
                         </a>
                         <div class="blog-content">
@@ -372,12 +377,12 @@
                                     Website Design
                                 </p>
                                 <h2 class="h6 fw-semibold">
-                                    <a href="blog-single.html" class="link1 infor_name">
+                                    <a href="/blog-single" class="link1 infor_name">
                                         Helve Tica Website Redesign
                                     </a>
                                 </h2>
                             </div>
-                            <a href="blog-single.html" class="tf-btn-2">
+                            <a href="/blog-single" class="tf-btn-2">
                                 Read more
                                 <i class="icon icon-arrow-top-right"></i>
                             </a>
@@ -395,21 +400,21 @@
             <div class="section-inner border-1">
                 <div class="section-title-area">
                     <h2 class="section-title">LET’s start <br> your project</h2>
-                    <div class="logo"><img src="assets/images/cta/cta-logo.svg" alt=""></div>
+                    <div class="logo"><img src="assets/images/cta/cta-logo.svg" alt="" loading="lazy" decoding="async"></div>
                     <div class="arrow-track right">
-                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt=""></div>
-                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt=""></div>
-                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt=""></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-left.svg" alt="" loading="lazy" decoding="async"></div>
                     </div>
                     <div class="arrow-track left">
-                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt=""></div>
-                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt=""></div>
-                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt=""></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt="" loading="lazy" decoding="async"></div>
+                        <div class="arrow"><img src="assets/images/cta/arrow-right.svg" alt="" loading="lazy" decoding="async"></div>
                     </div>
                 </div>
-                <div class="bg-shape"><img src="assets/images/cta/grid.svg" alt=""></div>
+                <div class="bg-shape"><img src="assets/images/cta/grid.svg" alt="" loading="lazy" decoding="async"></div>
                 <div class="section-bottom-shape">
-                    <img src="assets/images/cta/graphic.svg" alt="">
+                    <img src="assets/images/cta/graphic.svg" alt="" loading="lazy" decoding="async">
                     <span class="tag left">IMPACTFUL CREATIVE</span>
                     <span class="tag right">GLOBAL SUPPORT</span>
                 </div>
@@ -482,19 +487,19 @@
             <div class="section-inner border-1">
                 <div class="footer-top">
                     <ul>
-                        <li><a href="index.html#about">About Us</a></li>
+                        <li><a href="/#about">About Us</a></li>
                         <li class="square-dot"></li>
-                        <li><a href="index.html#services">Services</a></li>
+                        <li><a href="/#services">Services</a></li>
                         <li class="square-dot"></li>
-                        <li><a href="index.html#work">Projects</a></li>
+                        <li><a href="/#work">Projects</a></li>
                         <li class="square-dot"></li>
                         <li><a href="#">Pricing Plan</a></li>
                     </ul>
                 </div>
                 <div class="footer-logo-area square-dot">
-                    <a href="index.html"><img src="assets/images/logo/footer-logo.svg" alt=""></a>
-                    <div class="shape one"><img src="assets/images/logo/shape-01.svg" alt=""></div>
-                    <div class="shape two"><img src="assets/images/logo/shape-02.svg" alt=""></div>
+                    <a href="/"><img src="assets/images/logo/footer-logo.svg" alt="" loading="lazy" decoding="async"></a>
+                    <div class="shape one"><img src="assets/images/logo/shape-01.svg" alt="" loading="lazy" decoding="async"></div>
+                    <div class="shape two"><img src="assets/images/logo/shape-02.svg" alt="" loading="lazy" decoding="async"></div>
                     <span class="square-shape top-left"></span>
                     <span class="square-shape top-right"></span>
                     <span class="square-shape bottom-left"></span>

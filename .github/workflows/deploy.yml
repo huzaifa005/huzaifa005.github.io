@@ -27,3 +27,6 @@ jobs:
             **/node_modules/**
             **/.ftpignore
             **/README.md
+            **/_originals/**
+            **/package.json
+            **/package-lock.json

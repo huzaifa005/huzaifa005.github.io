@@ -1,0 +1,45 @@
+/* FontAwesome 6 Pro - subset build.
+   Only the glyphs this site actually renders:
+     regular(400): xmark/times f00d, magnifying-glass/search f002, arrow-up-long f176, chevron-right f054
+     light(300)  : paperclip f0c6, magnifying-glass f002
+   Replaces the full 455 KB fontawesome.min.css + ~730 KB of full font files.
+   Regenerate: see README (fonttools subset from assets/fonts/*.ttf). */
+
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 400;
+  font-display: block;
+  src: url(../../fonts/fa-regular-400.subset.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-weight: 300;
+  font-display: block;
+  src: url(../../fonts/fa-light-300.subset.woff2) format("woff2");
+}
+
+.fa, .fas, .far, .fal, .fa-solid, .fa-regular, .fa-light,
+.fa-sharp, .fa-sharp-duotone {
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+  display: var(--fa-display, inline-block);
+  font-family: "Font Awesome 6 Pro";
+  font-style: normal;
+  font-variant: normal;
+  line-height: 1;
+  text-rendering: auto;
+}
+
+.far, .fa-regular { font-weight: 400; }
+.fal, .fa-light   { font-weight: 300; }
+
+.fa-times::before,
+.fa-xmark::before            { content: "\f00d"; }
+.fa-search::before,
+.fa-magnifying-glass::before { content: "\f002"; }
+.fa-arrow-up-long::before    { content: "\f176"; }
+.fa-chevron-right::before    { content: "\f054"; }
+.fa-paperclip::before        { content: "\f0c6"; }

@@ -1,0 +1,101 @@
+# ----------------------------------------------------------------------
+# Performance configuration (Apache / Hostinger)
+# ----------------------------------------------------------------------
+
+DirectoryIndex index.html
+
+# --- Clean URLs ---------------------------------------------------------
+# Every page's own links point at extensionless paths ("/", "/contact"),
+# not "/index.html" / "/contact.html" — see index.html, contact.html, etc.
+# Two rules make that work both ways:
+#   1) A direct hit on *.html (old bookmarks, external links, already-
+#      indexed search results) 301s to the clean URL, so there's one
+#      canonical address per page instead of two competing ones.
+#   2) The clean URL is then served by internally mapping it back to the
+#      matching .html file — the address bar never shows the extension,
+#      the file on disk is still named contact.html.
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # /index.html -> /
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /index\.html[\ ?] [NC]
+  RewriteRule ^index\.html$ /? [R=301,L]
+
+  # /<page>.html -> /<page>   (e.g. /contact.html -> /contact)
+  RewriteCond %{THE_REQUEST} ^[A-Z]{3,9}\ /([^/]+)\.html[\ ?] [NC]
+  RewriteRule ^([^/]+)\.html$ /%1 [R=301,L,QSA]
+
+  # /<page> -> serve <page>.html, without changing the address bar
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^([^/.]+)$ $1.html [L,QSA]
+</IfModule>
+
+# 404.html exists on disk but Apache only serves it for real 404s if told to.
+ErrorDocument 404 /404.html
+
+# --- Correct MIME types for modern assets -----------------------------
+<IfModule mod_mime.c>
+  AddType image/webp                  .webp
+  AddType image/svg+xml               .svg
+  AddType font/woff2                  .woff2
+  AddType font/woff                   .woff
+  AddType text/css                    .css
+  AddType application/javascript      .js
+</IfModule>
+
+# --- Compression ------------------------------------------------------
+# Brotli first (better ratio), gzip as fallback. Already-compressed
+# binaries (images, woff2, video) are deliberately excluded.
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/xml text/css \
+    application/javascript application/x-javascript application/json \
+    image/svg+xml application/xml
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css \
+    application/javascript application/x-javascript application/json \
+    image/svg+xml application/xml
+  # Very old browsers that mishandle gzip
+  BrowserMatch ^Mozilla/4\.0[678] no-gzip
+  Header append Vary Accept-Encoding env=!dont-vary
+</IfModule>
+
+# --- Browser caching --------------------------------------------------
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresDefault                          "access plus 1 month"
+
+  # HTML must stay fresh so content edits go live immediately
+  ExpiresByType text/html                 "access plus 0 seconds"
+
+  # Fingerprint-free static assets: long cache, bump filename to bust
+  ExpiresByType text/css                  "access plus 1 year"
+  ExpiresByType application/javascript    "access plus 1 year"
+  ExpiresByType image/webp                "access plus 1 year"
+  ExpiresByType image/png                 "access plus 1 year"
+  ExpiresByType image/jpeg                "access plus 1 year"
+  ExpiresByType image/svg+xml             "access plus 1 year"
+  ExpiresByType font/woff2                "access plus 1 year"
+  ExpiresByType font/woff                 "access plus 1 year"
+</IfModule>
+
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|webp|png|jpe?g|gif|svg|woff2?|ttf|eot)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  # Fonts are same-origin here, but keep CORS open for CDN/subdomain use
+  <FilesMatch "\.(woff2?|ttf|eot|svg)$">
+    Header set Access-Control-Allow-Origin "*"
+  </FilesMatch>
+</IfModule>
+
+# --- Keep-alive -------------------------------------------------------
+<IfModule mod_headers.c>
+  Header set Connection keep-alive
+</IfModule>

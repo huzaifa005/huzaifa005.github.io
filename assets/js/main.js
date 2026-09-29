@@ -270,16 +270,16 @@
             var randomWidth = Math.floor(Math.random() * 101);
             gsap.to(innerBars[i + increment], {
               width: randomWidth + "%",
-              duration: 0.3,
+              duration: 0.12,
               ease: "none",
             });
           }
 
-          gsap.delayedCall(0.3, function () {
+          gsap.delayedCall(0.12, function () {
             for (var i = 0; i < 2; i++) {
               gsap.to(innerBars[i + increment], {
                 width: "100%",
-                duration: 0.3,
+                duration: 0.12,
                 ease: "none",
               });
             }
@@ -297,16 +297,32 @@
 
               preloaderTL.to(".preloader", {
                 "--preloader-clip": "100%",
-                duration: 0.3,
+                duration: 0.25,
                 ease: "none",
               });
             }
           });
         }
 
-        $(window).on("load", function () {
+        // Start on window load, but never wait on a slow/failed resource:
+        // fall back to a timer and make the start idempotent.
+        var started = false;
+        function startPreloader() {
+          if (started) return;
+          started = true;
           animateBars();
-        });
+        }
+
+        if (document.readyState === "complete") {
+          startPreloader();
+        } else {
+          $(window).on("load", startPreloader);
+        }
+        setTimeout(startPreloader, 2000);
+        // Hard stop: if anything above throws, the overlay still goes away.
+        setTimeout(function () {
+          $(".preloader").remove();
+        }, 6000);
       } else {
 
       }

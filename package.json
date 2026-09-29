@@ -1,0 +1,24 @@
+{
+  "name": "huzaifa005.github.io",
+  "version": "1.0.0",
+  "description": "Personal portfolio website of Huzaifa Naeem, Senior Product Designer, showcasing work, services, and a way for potential clients and collaborators to get in touch.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/huzaifa005/huzaifa005.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/huzaifa005/huzaifa005.github.io/issues"
+  },
+  "homepage": "https://github.com/huzaifa005/huzaifa005.github.io#readme",
+  "dependencies": {
+    "sharp": "^0.35.5"
+  }
+}
